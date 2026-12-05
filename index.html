@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>LSK Motos | Versão de teste</title>
+<link rel="icon" type="image/webp" href="assets/logo-marca.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/teste.css">
+</head>
+<body class="com-faixa">
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-zap" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.9 21.1l4.5-1.2A9.2 9.2 0 1 0 12 2.8Z"/>
+    <path fill="currentColor" d="M8.9 7.6c.3 0 .5 0 .7.5l.8 1.9c.1.2 0 .4-.1.5l-.5.7c-.1.2-.2.3 0 .6.8 1.4 1.8 2.3 3.2 3 .3.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .2 0 .9-.3 1.4-.3.6-1.3 1.1-1.900 1.100-.6.1-1.300.2-3.600-.8-2.800-1.200-4.500-4.100-4.700-4.300-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.200c.3-.3.5-.4.7-.4Z"/>
+  </symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<a id="barra" class="faixa-topo" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+saber+a+próxima+saída+do+motoboy">
+  <span class="ponto"></span>
+  <span id="barra-texto">Motoboy para Curitiba e Colombo: confirme no WhatsApp a saída de hoje.</span>
+</a>
+
+<header class="topo">
+  <div class="topo-linha">
+    <a href="#topo" class="topo-marca" aria-label="LSK Motos, voltar ao topo"><img data-img="logo-marca" alt="LSK Motos" width="280" height="181"></a>
+    <nav class="topo-nav" aria-label="Seções">
+      <a href="#ofertas">Ofertas</a>
+      <a href="#categorias">Peças</a>
+      <a href="#como-comprar">Como comprar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="topo-zap" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">WhatsApp</a>
+      <button class="topo-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav id="gaveta" class="gaveta" aria-label="Menu" inert>
+  <a href="#ofertas">Ofertas</a>
+  <a href="#categorias">Peças</a>
+  <a href="#como-comprar">Como comprar</a>
+  <a href="#contato">Contato</a>
+  <a target="_blank" rel="noopener" href="https://www.instagram.com/lskmotos/">Instagram</a>
+</nav>
+
+<main id="topo">
+
+<!-- 1. Carrossel de tela cheia -->
+<section class="capa-topo" aria-roledescription="carrossel" aria-label="Destaques da LSK Motos">
+  <div class="slide slide-marca ativo">
+    <div class="slide-fundo"><img data-img="carenagem-grande" alt=""></div>
+    <div class="marca-grande">
+      <div class="logo-explode">
+        <svg id="gotas-logo" viewBox="-200 70 1700 1180" aria-hidden="true">
+          <defs><linearGradient id="tinta-logo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1d3c"/><stop offset=".65" stop-color="#0c3673" stop-opacity=".95"/><stop offset="1" stop-color="#1860b8" stop-opacity=".9"/></linearGradient><radialGradient id="pingo-logo" cx=".4" cy=".35"><stop offset="0" stop-color="#4eaef3"/><stop offset=".6" stop-color="#1860b8"/><stop offset="1" stop-color="#0c3673"/></radialGradient><radialGradient id="halo-pingo"><stop offset="0" stop-color="#4eaef3" stop-opacity=".55"/><stop offset="1" stop-color="#2876ca" stop-opacity="0"/></radialGradient></defs>
+        </svg>
+        <img data-img="logo-hero" alt="LSK Motos" width="900" height="624">
+        <canvas class="logo-camada logo-tinta" aria-hidden="true"></canvas>
+        <img class="logo-camada logo-letras" data-img="logo-hero-letras" alt="" width="900" height="624" aria-hidden="true">
+      </div>
+    </div>
+    <div class="slide-texto">
+      <h1 class="display"><span class="cromo">Sua CG de volta pra rua,</span> <span class="metal">sem esperar o frete dos Correios</span></h1>
+      <p>Peças e acessórios para Titan, Fan e Start a pronta-entrega em Colombo. Conferimos o modelo e o ano, e o motoboy leva até você.</p>
+      <div class="slide-botoes">
+        <a class="btn-zap" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):"><svg width="20" height="20" aria-hidden="true"><use href="#i-zap"/></svg>Consultar minha peça</a>
+        <a class="btn-linha" href="#ofertas">Ver preços</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-frente" inert>
+    <div class="slide-fundo"><img data-img="frente-cg-2025" alt="Frentes adaptadas modelo CG 2025/26"></div>
+    <div class="slide-texto">
+      <p class="titulo-slide display"><span class="cromo">Frente adaptada</span> <span class="metal">CG 2025/26 H4</span></p>
+      <p><strong class="preco">R$ 399,90</strong>. Peça adaptada. Mande o ano da moto para conferirmos a instalação.</p>
+      <div class="slide-botoes">
+        <a class="btn-zap" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+a+frente+adaptada+CG+2025/26+H4+(R$+399,90).+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">Pedir frente</a>
+        <a class="btn-linha" href="#ofertas">Ver preços</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-hoje" inert>
+    <div class="slide-fundo liso"></div>
+    <p class="fantasma" aria-hidden="true">HOJE</p>
+    <img class="slide-peca" data-img="frente-vermelha-lado" alt="Frente de CG preta e vermelha">
+    <div class="slide-texto">
+      <p class="titulo-slide display"><span class="cromo">A peça que está na prateleira</span> <span class="metal">pode sair hoje</span></p>
+      <p>Retirada em Colombo e entrega por motoboy em Curitiba e região, conforme estoque e horário do pedido.</p>
+      <div class="slide-botoes">
+        <a class="btn-zap" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+estoque+para+hoje"><svg width="20" height="20" aria-hidden="true"><use href="#i-zap"/></svg>Consultar estoque</a>
+        <a class="btn-linha" href="#como-comprar">Como comprar</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="seta seta-ant" type="button" aria-label="Destaque anterior"><i></i><i></i><i></i></button>
+  <button class="seta seta-prox" type="button" aria-label="Próximo destaque"><i></i><i></i><i></i></button>
+  <div class="controles">
+    <div class="pontos" role="group" aria-label="Escolher destaque"></div>
+    <button class="pausa" type="button" aria-label="Pausar destaques"></button>
+  </div>
+</section>
+
+<div class="corrida" aria-hidden="true">
+  <div class="faixa display">
+    <div><span>Carenagens</span><span>///</span><span>Relação Riffel</span><span>///</span><span>Faróis e LED</span><span>///</span><span>Capacetes</span><span>///</span><span>Intercomunicadores</span><span>///</span></div>
+    <div><span>Carenagens</span><span>///</span><span>Relação Riffel</span><span>///</span><span>Faróis e LED</span><span>///</span><span>Capacetes</span><span>///</span><span>Intercomunicadores</span><span>///</span></div>
+  </div>
+</div>
+
+<!-- 2. Vitrine fixa: a rolagem troca a peça e a cor -->
+<section id="ofertas" class="vitrine" aria-label="Ofertas">
+  <div class="vitrine-fixa">
+    <div class="vitrine-cab">
+      <h2 class="display">Direto da prateleira</h2>
+      <button class="ver-lista" type="button" aria-expanded="false" aria-controls="lista-ofertas">Ver todas em lista</button>
+    </div>
+    <div class="vitrine-trilha" role="group" aria-label="Categorias"></div>
+    <div class="vitrine-palco"></div>
+    <div class="vitrine-nomes"><ol></ol></div>
+    <div class="vitrine-ficha" aria-live="polite">
+      <dl></dl>
+      <p class="ficha-texto"></p>
+      <a class="btn-zap ficha-zap" target="_blank" rel="noopener" href="#"></a>
+    </div>
+    <p class="vitrine-aviso">Preços e estoque mudam. Confirme antes de vir ou pedir a entrega.</p>
+  </div>
+</section>
+<div id="lista-ofertas" class="lista-ofertas" hidden></div>
+
+<!-- 3. Foto que cresce até a tela toda -->
+<section class="cresce">
+  <div class="cresce-fixa">
+    <div class="cresce-foto"><img data-img="carenagem-grande" alt="Parede de carenagens e frentes na loja LSK Motos"></div>
+    <div class="cresce-texto">
+      <h2 class="display">Moto parada é dinheiro saindo do seu bolso</h2>
+      <p>Se você depende da CG pra trabalhar, três coisas atrapalham. Veja como a gente resolve.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dores caixa">
+  <article><h3>“Comprei paralela e não encaixou”</h3><p>Furo que não bate, vão entre a asa e o tanque, cor diferente do resto da moto.</p><p class="resposta">Conferimos modelo, ano e cor antes de separar. Peça adaptada é avisada antes do pagamento.</p></article>
+  <article><h3>“Cada dia parado é corrida que eu perco”</h3><p>Postagem, transporte, entrega. Enquanto o pacote não chega, a conta chega.</p><p class="resposta">A peça já está em Colombo. Retire ou receba no mesmo dia, conforme estoque e horário do pedido.</p></article>
+  <article><h3>“Na concessionária o orçamento assusta”</h3><p>Uma carenagem trincada ou uma relação gasta não deveria comprometer o mês.</p><p class="resposta">Preço direto no WhatsApp, sem compromisso. Você compara com calma e decide.</p></article>
+</section>
+
+<!-- 4. Peça no centro, motivos passando em volta -->
+<section class="giro" aria-label="Por que pedir na LSK">
+  <div class="giro-fixo">
+    <div class="giro-anel" aria-hidden="true"></div>
+    <div class="giro-peca">
+      <img data-img="cg160-fan" alt="Honda CG 160 Fan azul">
+    </div>
+    <ol class="giro-motivos">
+      <li><span>01</span><strong>Pronta entrega</strong><p>A peça já está em Colombo.</p></li>
+      <li><span>02</span><strong>Vai de motoboy</strong><p>Curitiba, Colombo e região.</p></li>
+      <li><span>03</span><strong>Conferida antes</strong><p>Modelo, ano e cor da sua CG.</p></li>
+      <li><span>04</span><strong>Sem surpresa</strong><p>Peça adaptada é avisada antes do pagamento.</p></li>
+      <li><span>05</span><strong>Nova com garantia</strong><p>Peça o prazo e as condições no atendimento.</p></li>
+      <li><span>06</span><strong>Preço direto</strong><p>No WhatsApp, sem compromisso.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Categorias em letras grandes -->
+<section id="categorias" class="balcao">
+  <div class="caixa balcao-grade">
+    <h2 class="display">Tudo pra CG em um só balcão</h2>
+    <div class="balcao-nomes" role="group" aria-label="Categorias de peças">
+      <button type="button" aria-pressed="true">Carenagens</button>
+      <button type="button" aria-pressed="false">Transmissão</button>
+      <button type="button" aria-pressed="false">Segurança</button>
+      <button type="button" aria-pressed="false">Estética e LED</button>
+    </div>
+    <div class="balcao-vistas">
+      <div class="vista ativa">
+        <div class="vista-img"><img class="foto" data-img="carenagem" alt="Carenagem de Honda CG"></div>
+        <h3>Carenagens e plásticos</h3><p>Frente, asas e rabeta com pintura de fábrica, na cor da sua CG.</p>
+        <a target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+carenagem+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">Consultar carenagem</a>
+      </div>
+      <div class="vista" inert>
+        <div class="vista-img"><img class="foto pequena" data-img="relacao-riffel" alt="Kit coroa, pinhão e corrente Riffel"></div>
+        <h3>Transmissão e motor</h3><p>Coroa, pinhão e corrente de marca conhecida, como a Riffel, pra aguentar o corre diário.</p>
+        <a target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+de+transmissão+e+motor+para+minha+CG.+Modelo/ano+e+freio+(disco+ou+tambor):">Consultar transmissão</a>
+      </div>
+      <div class="vista" inert>
+        <div class="vista-img"><img class="foto pequena" data-img="fone-capacete" alt="Fone Bluetooth ao lado de um capacete"></div>
+        <h3>Segurança e conexão</h3><p>Capacetes esportivos, viseiras e intercomunicadores.</p>
+        <a target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+capacetes,+viseiras+e+intercomunicadores">Consultar capacetes</a>
+      </div>
+      <div class="vista" inert>
+        <div class="vista-img"><img data-img="frente-vermelha" alt="Frente de CG com farol"></div>
+        <h3>Estética e LED</h3><p>Faróis, setas em LED e retrovisores pra um visual esportivo.</p>
+        <a target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+farol,+setas+LED+e+acessórios+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">Consultar LED</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Como comprar -->
+<section id="como-comprar" class="comprar caixa">
+  <div>
+    <h2 class="display">Três passos e a peça é sua</h2>
+    <div id="passos" class="passos">
+      <div class="trilho" aria-hidden="true"><div class="cheio"></div></div>
+      <ol>
+        <li class="marco"><span class="bola display">1</span><div class="texto"><h3>Escolha a peça</h3><p>Veja os destaques ou diga o que quebrou. Uma foto já ajuda.</p></div></li>
+        <li class="marco"><span class="bola display">2</span><div class="texto"><h3>Valide no WhatsApp</h3><p>Informe modelo, ano e cor. Confirmamos compatibilidade, estoque e valor.</p></div></li>
+        <li class="marco"><span class="bola display">3</span><div class="texto"><h3>Receba ou retire</h3><p>Motoboy até você em Curitiba e região, ou retirada em Colombo.</p></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="perguntas">
+    <details><summary>Quanto custa a entrega?</summary><p>Depende do endereço. Mande seu bairro no WhatsApp e informamos o valor antes de fechar.</p></details>
+    <details><summary>A peça serve na minha CG?</summary><p>Conferimos pelo modelo, ano e cor. Peças adaptadas são avisadas como adaptadas.</p></details>
+    <details><summary>Como funciona a garantia?</summary><p>As peças são novas e têm garantia. Peça o prazo e as condições do item no atendimento.</p></details>
+    <div class="clientes">
+      <h3 class="display">CGs que passaram pela LSK</h3>
+      <p>Montou com peça nossa? Mande a foto da moto. Os registros de clientes e entregas também estão nos destaques do Instagram.</p>
+      <a class="btn-linha" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Quero+mandar+a+foto+da+minha+CG+com+peças+da+LSK">Mandar foto da minha CG</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Chamada final -->
+<section class="final">
+  <div class="final-quadro">
+    <p class="fantasma" aria-hidden="true">LSK MOTOS</p>
+    <h2 class="display"><span class="cromo">Qual é a sua CG?</span></h2>
+    <p>Escolha o modelo e a peça para abrir o WhatsApp com a mensagem pronta.</p>
+    <div class="escolha">
+      <label>Modelo da sua CG
+        <select id="cta-modelo">
+          <option>Honda CG 160 Titan</option><option>Honda CG 160 Fan</option><option>Honda CG 160 Start</option><option>Honda CG 150 (Titan / Fan)</option><option>Honda CG 125 (Titan / Fan)</option><option>Outro modelo / ano de CG</option>
+        </select>
+      </label>
+      <label>Peça desejada
+        <select id="cta-peca">
+          <option>Kit carenagem completa</option><option>Frente adaptada CG 2025/26 H4</option><option>Kit relação Riffel</option><option>Paralama modelo 2025</option><option>Aba de tanque Titan</option><option>Lateral do farol Titan 160</option><option>Pesos de guidão ATEC</option><option>Farol, setas LED ou retrovisor</option><option>Capacete, viseira ou intercomunicador</option><option>Outra peça ou acessório</option>
+        </select>
+      </label>
+      <a id="cta-zap" class="btn-zap pulsa" target="_blank" rel="noopener" href="https://wa.me/554195472199"><svg width="24" height="24" aria-hidden="true"><use href="#i-zap"/></svg>Consultar estoque e pedir no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contato" class="rodape">
+  <div class="caixa">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <img data-img="logo-rodape" alt="LSK Motos" width="1700" height="1180" class="rodape-logo">
+        <p>Peças e acessórios para Honda CG Titan, Fan e Start.</p>
+        <div class="rodape-canais">
+          <a class="rodape-canal rodape-zap" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+o+endereço+e+o+horário+da+loja"><svg width="20" height="20" aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp da loja</a>
+          <a class="rodape-canal" target="_blank" rel="noopener" href="https://www.instagram.com/lskmotos/"><svg width="20" height="20" aria-hidden="true"><use href="#i-insta"/></svg>Instagram @lskmotos</a>
+        </div>
+      </div>
+      <nav aria-label="Rodapé"><h2>Navegue</h2><ul><li><a href="#topo">Início</a></li><li><a href="#ofertas">Ofertas</a></li><li><a href="#categorias">Peças</a></li><li><a href="#como-comprar">Como comprar</a></li></ul></nav>
+      <div><h2>Loja e horário</h2><address>Rua XXX, nº XXX, CEP XXXXX-XXX<br>Colombo, PR</address><p>Horário: XXh às XXh</p><p>Atendimento a partir das 8h. Confirme o horário do dia.</p><p>Entregas por motoboy em Curitiba e região.</p></div>
+      <div><h2>Pagamento</h2><p>Formas de pagamento: XXX</p></div>
+    </div>
+  </div>
+  <a class="faixa-final" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):"><span class="display">Consultar minha peça</span><svg width="34" height="34" aria-hidden="true"><use href="#i-zap"/></svg></a>
+  <div class="caixa">
+    <div class="rodape-base">
+      <div class="rodape-legal"><p>© 2026 LSK Motos</p><p>Razão Social XXX</p><p>CNPJ XX.XXX.XXX/XXXX-XX</p></div>
+      <p>Honda e CG são marcas da Honda. A LSK Motos é uma loja independente de peças e acessórios.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="zap-fixo" target="_blank" rel="noopener" aria-label="Falar com a LSK Motos no WhatsApp" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG"><svg aria-hidden="true"><use href="#i-zap"/></svg></a>
+
+<script>
+window.IMG = {
+  'logo-marca': 'assets/logo-marca.webp',
+  'logo-hero': 'assets/logo-hero.webp',
+  'logo-hero-letras': 'assets/logo-hero-letras.webp',
+  'logo-hero-tinta': 'assets/logo-hero-tinta.webp',
+  'logo-rodape': 'assets/logo.webp',
+  'carenagem': 'assets/carenagem.webp',
+  'carenagem-grande': 'assets/carenagem.jpg',
+  'frente-cg-2025': 'assets/frente-cg-2025.jpg',
+  'frente-vermelha': 'assets/frente-vermelha.webp',
+  'frente-vermelha-lado': 'assets/frente-vermelha-lado.webp',
+  'paralama': 'assets/paralama.webp',
+  'aba-tanque': 'assets/aba-tanque.webp',
+  'bananinha': 'assets/bananinha.webp',
+  'pesinho': 'assets/pesinho.webp',
+  'relacao-riffel': 'assets/relacao-riffel.jpg',
+  'fone-capacete': 'assets/fone-capacete.jpg',
+  'cg160-fan': 'assets/cg160-fan.webp'
+};
+document.querySelectorAll('img[data-img]').forEach(i => i.src = IMG[i.dataset.img]);
+</script>
+<script src="js/entrada-logo.js"></script>
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/teste.js"></script>
+</body>
+</html>
