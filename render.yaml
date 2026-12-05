@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: lsk-motos-2-0
+    runtime: static
+    branch: main
+    staticPublishPath: .
