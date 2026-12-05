@@ -115,7 +115,7 @@
   /* a primeira coluna é o preço: texto longo fica menor */
   const vitrine = $('.vitrine'), fixa = $('.vitrine-fixa'), palco = $('.vitrine-palco'), nomes = $('.vitrine-nomes ol');
   const ficha = $('.vitrine-ficha'), fichaDl = $('dl', ficha), fichaTexto = $('.ficha-texto'), fichaZap = $('.ficha-zap'), trilha = $('.vitrine-trilha');
-  const alturaPasso = .62;                       /* telas de rolagem para cada peça */
+  const alturaPasso = matchMedia('(max-width: 899px)').matches ? .42 : .62;   /* telas de rolagem para cada peça (menos no celular) */
   vitrine.style.height = 'calc(' + ((PECAS.length - 1) * alturaPasso * 100) + 'svh + 100svh + 20svh)';
   if (calmo) vitrine.style.height = 'auto';
 
@@ -205,7 +205,9 @@
     if (calmo || !naTela(vitrine)) return;
     const cru = entre(-vitrine.getBoundingClientRect().top / ((PECAS.length - 1) * alturaPasso * innerHeight)) * (PECAS.length - 1);
     /* cada peça descansa um pouco antes de passar para a próxima */
-    const base = Math.floor(cru), pos = base + suave(entre((cru - base - .22) / .56));
+    /* no celular a peça fica mais tempo parada e troca mais rápido */
+    const folga = innerWidth < 900 ? .35 : .22;
+    const base = Math.floor(cru), pos = base + suave(entre((cru - base - folga) / (1 - 2 * folga)));
     posicionar(pos);
     mostrar(Math.round(pos));
   }

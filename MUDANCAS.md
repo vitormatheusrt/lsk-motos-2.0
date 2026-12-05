@@ -1,5 +1,13 @@
 # Registro de mudanças
 
+## 2026-12-05 — kauapalota (otimização para celular)
+Vale só para telas abaixo de 900 px; o computador continua igual. Arquivos: `css/teste.css` e `js/teste.js`.
+- Vitrine "Direto da prateleira": foto maior, um nome de peça por vez, menos rolagem e troca mais rápida.
+- Foto que cresce e seção da CG 160: menos rolagem para atravessar.
+- Categorias "Tudo pra CG": botões em grade, acima da foto.
+- Botões do destaque lado a lado, alvos de toque maiores e textos pequenos aumentados.
+- Cartões, chamada final e rodapé mais compactos; campos de escolha sem o zoom automático do iPhone.
+
 ## 2026-12-05 — kauapalota
 - Nova regra no `AGENTS.md`: conferir se há versão nova no Git e atualizar a cópia local antes de qualquer alteração (inclusive teste), commit ou push.
 - Removidas as 10 imagens sem uso de `assets/giro/` (teste de giro da CG 160 que foi desfeito). O visual do site não muda.

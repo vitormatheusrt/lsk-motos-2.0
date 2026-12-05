@@ -284,3 +284,80 @@ details p { padding:0 18px 18px; color:var(--nevoa); font-size:.9375rem; }
   .giro-motivos li, .giro-motivos li:nth-child(even) { position:static; width:auto; }
   .giro-motivos strong { font-size:2.4rem; }
 }
+
+/* ===== Celular e tablet (abaixo de 900px). Nada daqui vale para o computador ===== */
+@media (max-width: 899px) {
+  /* topo e carrossel: alvos de toque maiores */
+  .topo-zap, .topo-menu { height:44px; }
+  .topo-menu { width:44px; }
+  .pontos { gap:4px; }
+  .pontos button { width:24px; height:44px; }
+  .pontos button::before, .pontos button::after { top:17px; left:7px; width:10px; }
+  .pontos button::after { width:0; }
+  .pontos button[aria-current="true"] { width:64px; }
+  .pontos button[aria-current="true"]::before { left:0; width:100%; }
+  .pontos button[aria-current="true"]::after { left:0; width:var(--andou, 100%); }
+  .pausa { width:44px; height:44px; }
+  .pausa::before { left:16px; top:15px; }
+  .pausa.parado::before { left:17px; }
+
+  /* vitrine: foto maior e um nome de cada vez */
+  .vitrine-fixa { padding:72px 16px 12px; }
+  .vitrine-cab { flex-wrap:nowrap; }
+  .vitrine-cab h2 { font-size:1.05rem; }
+  .ver-lista { flex:none; min-height:44px; }
+  .vitrine-palco { margin:4px -16px 8px; }
+  .peca { padding:2% 4%; }
+  .peca.pequena img { height:min(100%, 380px); }
+  .vitrine-nomes { --passo:2.6rem; height:var(--passo); mask-image:none; -webkit-mask-image:none; }
+  .vitrine-nomes ol { top:0; }
+  .vitrine-nomes button { font-size:2rem; }
+  .vitrine-nomes button:not([aria-current="true"]) { color:transparent; }
+  .vitrine-ficha dt { font-size:.75rem; }
+  .ficha-texto { font-size:.875rem; }
+  .ficha-zap { min-height:48px; }
+  .vitrine-aviso { font-size:.75rem; }
+
+  /* cartões das dores mais compactos */
+  .dores { padding-top:16px; padding-bottom:40px; }
+  .dores article { padding:18px; }
+  .dores .resposta { margin-top:14px; padding:12px; }
+
+  /* categorias: botões acima da foto, para o toque mostrar o resultado na hora */
+  .balcao { padding:40px 0; }
+  .balcao-grade { grid-template-columns:minmax(0,1fr); grid-template-areas:"titulo" "nomes" "vistas"; gap:16px; }
+  .balcao-nomes { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .balcao-nomes button { min-height:48px; padding:6px 10px; border:1.5px solid #06143333; border-radius:999px; font-size:1.2rem; text-align:center; color:var(--noite); -webkit-text-stroke:0; }
+  .balcao-nomes button[aria-pressed="true"] { background:var(--azul-f); border-color:var(--azul-f); color:#fff; translate:0 0; }
+  .vista-img { height:min(36svh, 330px); }
+  .vista a { justify-content:center; width:100%; min-height:48px; }
+
+  /* como comprar, chamada final e rodapé */
+  .comprar { gap:28px; padding-top:48px; padding-bottom:48px; }
+  .final-quadro { min-height:0; padding:56px 16px 72px; }
+  .escolha select { min-height:52px; font-size:1rem; }   /* abaixo de 16px o iPhone dá zoom ao tocar */
+  .rodape { padding-top:40px; padding-bottom:84px; }
+  .rodape-grade { gap:24px; }
+  .rodape ul { grid-template-columns:1fr 1fr; gap:0 16px; }
+  .rodape ul a { display:flex; align-items:center; min-height:44px; padding:0; }
+}
+/* menos rolagem para atravessar as seções animadas */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .cresce { height:170vh; height:170svh; }
+  .giro { height:300vh; height:300svh; }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .vitrine-nomes { --passo:2.1rem; }
+  .vitrine-nomes button { font-size:1.6rem; }
+}
+@media (max-width: 899px) {
+  /* o nome da peça fica parado e só troca, para nunca aparecer cortado */
+  .vitrine-nomes ol { height:var(--passo); transform:none !important; }
+  .vitrine-nomes li { position:absolute; inset:0; pointer-events:none; }
+  .vitrine-nomes button:not([aria-current="true"]) { visibility:hidden; }
+  .vitrine-nomes button[aria-current="true"] { pointer-events:auto; }
+  /* os dois botões do destaque lado a lado */
+  .slide-botoes { flex-wrap:nowrap; gap:8px; }
+  .slide-botoes > a { padding:0 .9rem; font-size:.875rem; white-space:nowrap; }
+  .slide-botoes > .btn-zap { flex:1; max-width:22rem; }
+}
