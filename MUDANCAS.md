@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 2026-12-06 — kauapalota (celular com carrossel)
+Vale só para telas abaixo de 900 px; o computador continua igual. Arquivos: `css/teste.css` e `js/teste.js`.
+- "Direto da prateleira": sem rolagem presa; as peças viram carrossel com setas e deslize do dedo.
+- CG 160: sem rolagem presa; os 6 motivos viram carrossel, um de cada vez, com setas e deslize do dedo.
+- Mais leve no celular: sem a rolagem com inércia (Lenis, só no computador), imagens abaixo da primeira tela carregam depois, menos desfoque de fundo, toque sem atraso.
+
 ## 2026-12-05 — kauapalota (otimização para celular)
 Vale só para telas abaixo de 900 px; o computador continua igual. Arquivos: `css/teste.css` e `js/teste.js`.
 - Vitrine "Direto da prateleira": foto maior, um nome de peça por vez, menos rolagem e troca mais rápida.

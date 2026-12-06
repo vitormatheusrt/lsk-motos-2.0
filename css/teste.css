@@ -361,3 +361,42 @@ details p { padding:0 18px 18px; color:var(--nevoa); font-size:.9375rem; }
   .slide-botoes > a { padding:0 .9rem; font-size:.875rem; white-space:nowrap; }
   .slide-botoes > .btn-zap { flex:1; max-width:22rem; }
 }
+
+/* ===== Celular e tablet: "Direto da prateleira" e os motivos da CG 160 viram carrossel (sem rolagem animada) ===== */
+.carro-seta, .giro-nav { display:none; }
+@media (max-width: 899px) {
+  .vitrine { height:auto !important; }
+  .vitrine-fixa { position:relative; height:auto; min-height:0; }
+  .vitrine-palco { height:min(50svh, 380px); touch-action:pan-y; }
+  .carro-seta { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:#000000a6; color:#fff; }
+  .vitrine-palco .carro-seta { position:absolute; top:50%; z-index:2; margin-top:-22px; }
+  .carro-seta.ant { left:10px; }
+  .carro-seta.prox { right:10px; }
+  .carro-seta::before { content:''; width:11px; height:11px; border:solid currentColor; border-width:0 0 3px 3px; rotate:45deg; margin-left:4px; }
+  .carro-seta.prox::before { rotate:-135deg; margin-left:-4px; }
+
+  .giro { height:auto; }
+  .giro-fixo { position:relative; height:auto; min-height:0; padding:24px 0 28px; }
+  .giro-anel { top:calc(24px + min(86vw, 380px) * .6); }
+  .giro-peca { position:relative; left:auto; top:auto; width:min(86vw, 380px); margin:0 auto; translate:none; scale:1; }
+  .giro-motivos { display:block; position:relative; min-height:9.5rem; margin-top:8px; padding:0 22px; touch-action:pan-y; }
+  .giro-motivos li { display:none; position:static; width:auto; opacity:1 !important; transform:none !important; }
+  .giro-motivos li.ativo { display:block; animation:motivo-entra .4s var(--curva) both; }
+  .giro-nav { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:12px; font-weight:700; }
+  .giro-nav .carro-seta { border:1px solid #ffffff55; }
+}
+@keyframes motivo-entra { from { translate:30px 0 } }
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .peca { transition:transform .35s var(--curva); }
+}
+@media (prefers-reduced-motion: reduce) { .giro-motivos li.ativo { animation:none !important; } }
+
+/* ===== Celular: menos peso para o aparelho (o visual é o mesmo) ===== */
+@media (max-width: 899px) {
+  html { scroll-behavior:smooth; }
+  a, button, summary, select { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .topo.solido { background:#04070df5; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .escolha { background:#000000d9; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .giro-motivos li { will-change:auto; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }

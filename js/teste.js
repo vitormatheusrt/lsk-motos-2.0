@@ -119,6 +119,27 @@
   vitrine.style.height = 'calc(' + ((PECAS.length - 1) * alturaPasso * 100) + 'svh + 100svh + 20svh)';
   if (calmo) vitrine.style.height = 'auto';
 
+  /* no celular e no tablet estas partes viram carrossel (setas e deslizar o dedo), sem animação de rolagem */
+  const cel = matchMedia('(max-width: 899px)');
+  function deslizar(el, fn) {
+    let x0 = null, y0 = 0;
+    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (cel.matches && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) fn(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  function seta(lado, rotulo, fn) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'carro-seta ' + lado;
+    b.setAttribute('aria-label', rotulo);
+    b.addEventListener('click', fn);
+    return b;
+  }
+
   const quadros = PECAS.map(p => {
     const d = document.createElement('div');
     d.className = 'peca' + (p.foto ? ' foto' : '') + (p.pequena ? ' pequena' : '');
@@ -149,8 +170,11 @@
     trilha.append(b);
     return b;
   });
+  const outra = delta => irPeca((Math.max(0, escolhida) + delta + PECAS.length) % PECAS.length);
+  palco.append(seta('ant', 'Peça anterior', () => outra(-1)), seta('prox', 'Próxima peça', () => outra(1)));
+  deslizar(palco, outra);
   function irPeca(i) {
-    if (calmo) { mostrar(i); posicionar(i); return; }
+    if (calmo || cel.matches) { mostrar(i); posicionar(i); return; }
     const inicio = vitrine.getBoundingClientRect().top + scrollY;
     scrollTo({ top: inicio + i * alturaPasso * innerHeight + 2, behavior: 'smooth' });
   }
@@ -195,14 +219,15 @@
   function posicionar(pos) {
     quadros.forEach((q, k) => {
       const d = k - pos;
-      q.style.visibility = Math.abs(d) < 1 ? 'visible' : 'hidden';
+      q.style.visibility = Math.abs(d) < (cel.matches ? 2 : 1) ? 'visible' : 'hidden';
+      if (cel.matches) { q.style.transform = 'translate3d(' + (d * 100) + '%,0,0)'; return; }
       q.style.transform = 'translate3d(0,' + (d * 104).toFixed(2) + '%,0) scale(' + (1 - Math.min(1, Math.abs(d)) * .18).toFixed(3) + ')';
     });
     const passo = botoes[0].offsetHeight;
     nomes.style.transform = 'translate3d(0,' + (-pos * passo).toFixed(1) + 'px,0)';
   }
   function desenharVitrine() {
-    if (calmo || !naTela(vitrine)) return;
+    if (calmo || cel.matches || !naTela(vitrine)) return;
     const cru = entre(-vitrine.getBoundingClientRect().top / ((PECAS.length - 1) * alturaPasso * innerHeight)) * (PECAS.length - 1);
     /* cada peça descansa um pouco antes de passar para a próxima */
     /* no celular a peça fica mais tempo parada e troca mais rápido */
@@ -244,8 +269,21 @@
     cresce.style.setProperty('--r', (1 - suave(entre(p / .62))).toFixed(4));
     cresce.style.setProperty('--t', suave(entre((p - .42) / .3)).toFixed(4));
   }
+  /* motivos da CG 160 no celular: um de cada vez, com setas */
+  let motivoAtual = 0;
+  const nav = document.createElement('div'), contagemMotivo = document.createElement('span');
+  nav.className = 'giro-nav';
+  function motivo(i) {
+    motivoAtual = (i + motivos.length) % motivos.length;
+    motivos.forEach((li, k) => li.classList.toggle('ativo', k === motivoAtual));
+    contagemMotivo.textContent = (motivoAtual + 1) + ' / ' + motivos.length;
+  }
+  nav.append(seta('ant', 'Motivo anterior', () => motivo(motivoAtual - 1)), contagemMotivo, seta('prox', 'Próximo motivo', () => motivo(motivoAtual + 1)));
+  $('.giro-fixo').append(nav);
+  deslizar($('.giro-motivos'), d => motivo(motivoAtual + d));
+  motivo(0);
   function desenharGiro() {
-    if (!naTela(giro)) return;
+    if (cel.matches || !naTela(giro)) return;
     const p = percorrido(giro), n = motivos.length, cru = entre(p * 1.06 - .02) * (n - 1);
     /* cada motivo descansa um pouco no lugar antes de dar a vez ao próximo */
     const base = Math.floor(cru), pos = base + suave(entre((cru - base - .22) / .56));
