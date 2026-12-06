@@ -416,9 +416,7 @@ if (ctaModelo && ctaPeca && ctaZap) {
       });
     };
     const olho = new IntersectionObserver(surgir, { rootMargin: '0px 0px -8% 0px' });
-    /* a primeira tela cabe inteira: o que está nela aparece mesmo encostado na borda de baixo */
-    const olhoTopo = new IntersectionObserver(surgir);
-    blocos.forEach(el => { el.classList.add('surge'); (el.closest('.heroi') ? olhoTopo : olho).observe(el); });
+    blocos.forEach(el => { el.classList.add('surge'); olho.observe(el); });
   }
 
   /* 3. No computador, as fotos do topo se movem em velocidades diferentes */

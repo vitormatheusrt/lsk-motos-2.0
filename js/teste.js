@@ -115,7 +115,7 @@
   /* a primeira coluna é o preço: texto longo fica menor */
   const vitrine = $('.vitrine'), fixa = $('.vitrine-fixa'), palco = $('.vitrine-palco'), nomes = $('.vitrine-nomes ol');
   const ficha = $('.vitrine-ficha'), fichaDl = $('dl', ficha), fichaTexto = $('.ficha-texto'), fichaZap = $('.ficha-zap'), trilha = $('.vitrine-trilha');
-  const alturaPasso = matchMedia('(max-width: 899px)').matches ? .42 : .62;   /* telas de rolagem para cada peça (menos no celular) */
+  const alturaPasso = .62;                       /* telas de rolagem para cada peça */
   vitrine.style.height = 'calc(' + ((PECAS.length - 1) * alturaPasso * 100) + 'svh + 100svh + 20svh)';
   if (calmo) vitrine.style.height = 'auto';
 
@@ -174,7 +174,7 @@
   palco.append(seta('ant', 'Peça anterior', () => outra(-1)), seta('prox', 'Próxima peça', () => outra(1)));
   deslizar(palco, outra);
   function irPeca(i) {
-    if (calmo || cel.matches) { mostrar(i); posicionar(i); return; }
+    if (calmo) { mostrar(i); posicionar(i); return; }
     const inicio = vitrine.getBoundingClientRect().top + scrollY;
     scrollTo({ top: inicio + i * alturaPasso * innerHeight + 2, behavior: 'smooth' });
   }
@@ -219,8 +219,7 @@
   function posicionar(pos) {
     quadros.forEach((q, k) => {
       const d = k - pos;
-      q.style.visibility = Math.abs(d) < (cel.matches ? 2 : 1) ? 'visible' : 'hidden';
-      if (cel.matches) { q.style.transform = 'translate3d(' + (d * 100) + '%,0,0)'; return; }
+      q.style.visibility = Math.abs(d) < 1 ? 'visible' : 'hidden';
       q.style.transform = 'translate3d(0,' + (d * 104).toFixed(2) + '%,0) scale(' + (1 - Math.min(1, Math.abs(d)) * .18).toFixed(3) + ')';
     });
     const passo = botoes[0].offsetHeight;
@@ -230,17 +229,122 @@
     if (calmo || cel.matches || !naTela(vitrine)) return;
     const cru = entre(-vitrine.getBoundingClientRect().top / ((PECAS.length - 1) * alturaPasso * innerHeight)) * (PECAS.length - 1);
     /* cada peça descansa um pouco antes de passar para a próxima */
-    /* no celular a peça fica mais tempo parada e troca mais rápido */
-    const folga = innerWidth < 900 ? .35 : .22;
-    const base = Math.floor(cru), pos = base + suave(entre((cru - base - folga) / (1 - 2 * folga)));
+    const base = Math.floor(cru), pos = base + suave(entre((cru - base - .22) / .56));
     posicionar(pos);
     mostrar(Math.round(pos));
   }
   mostrar(0);
   posicionar(0);
 
+  /* ---------- vitrine do celular: cartão com setas (o computador usa a vitrine fixa acima) ---------- */
+  {
+    const fixaN = $('.vn'), palcoN = $('.vn-palco'), trilhaN = $('.vn-trilha'), cartaoN = $('.vn-cartao');
+    const fichaDlN = $('.vn-ficha dl'), textoN = $('.vn-texto'), zapN = $('.vn-zap'), tituloN = $('.vn-titulo');
+    const quadrosN = PECAS.map(p => {
+      const d = document.createElement('div');
+      d.className = 'vn-peca' + (p.foto ? ' foto' : '') + (p.pequena ? ' pequena' : '');
+      const img = new Image();
+      img.src = IMG[p.img];
+      img.alt = p.titulo;
+      if (p.foto) img.style.setProperty('--prop', p.foto);
+      d.append(img);
+      palcoN.append(d);
+      return d;
+    });
+    const catsN = [...new Set(PECAS.map(p => p.cat))].map(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = c;
+      b.addEventListener('click', () => irN(PECAS.findIndex(p => p.cat === c)));
+      trilhaN.append(b);
+      return b;
+    });
+    /* bolinhas: quantas peças há e qual está na tela */
+    const pontosN = PECAS.map((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Peça ' + (i + 1) + ' de ' + PECAS.length + ': ' + p.nome);
+      b.addEventListener('click', () => irN(i));
+      $('.vn-pontos').append(b);
+      return b;
+    });
+    const outraN = delta => irN((Math.max(0, atualN) + delta + PECAS.length) % PECAS.length);
+    $('.vn-setas').append(seta('ant', 'Peça anterior', () => outraN(-1)), seta('prox', 'Próxima peça', () => outraN(1)));
+    deslizar(palcoN, outraN);
+    function irN(i) { mostrarN(i); posicionarN(i); }
+    let atualN = -1, contagemN = 0;
+    /* escreve os textos da peça e devolve os campos de valor */
+    function preencherN(p) {
+      tituloN.textContent = p.titulo;
+      fichaDlN.textContent = '';
+      const valores = p.ficha.map(([v, r]) => {
+        const g = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dd.textContent = v === 'Sob consulta' ? 'Consulte' : v;
+        dt.textContent = r;
+        g.append(dt, dd);
+        fichaDlN.append(g);
+        return dd;
+      });
+      textoN.textContent = p.texto;
+      zapN.textContent = p.botao;
+      zapN.href = zap(p.msg);
+      return valores;
+    }
+    /* o cartão tem sempre a altura da peça que ocupa mais espaço, para nada pular ao trocar */
+    const medidos = [tituloN, $('.vn-ficha'), textoN];
+    function igualarN() {
+      if (!cel.matches) return;
+      medidos.forEach(el => { el.style.minHeight = ''; });
+      const maior = medidos.map(() => 0);
+      PECAS.forEach(p => {
+        preencherN(p);
+        medidos.forEach((el, k) => { maior[k] = Math.max(maior[k], el.getBoundingClientRect().height); });
+      });
+      medidos.forEach((el, k) => { el.style.minHeight = maior[k].toFixed(2) + 'px'; });
+      preencherN(PECAS[Math.max(0, atualN)]);
+    }
+    function mostrarN(i) {
+      if (i === atualN) return;
+      atualN = i;
+      const p = PECAS[i];
+      fixaN.style.setProperty('--cor', p.cor);
+      fixaN.classList.toggle('clara', !!p.clara);
+      catsN.forEach(b => b.setAttribute('aria-current', b.textContent === p.cat));
+      pontosN.forEach((b, k) => b.setAttribute('aria-current', k === i));
+      const valores = preencherN(p);
+      cartaoN.classList.remove('troca');
+      void cartaoN.offsetWidth;
+      cartaoN.classList.add('troca');
+      /* o preço sobe contando */
+      const preco = p.ficha[0][0].match(/^R\$ ([\d,]+)$/);
+      const vez = ++contagemN;
+      if (!preco || calmo) return;
+      const fim = parseFloat(preco[1].replace(',', '.')), t0 = performance.now();
+      const conta = agora => {
+        if (vez !== contagemN) return;
+        const q = entre((agora - t0) / 700);
+        valores[0].textContent = 'R$ ' + (fim * (1 - Math.pow(1 - q, 3))).toFixed(2).replace('.', ',');
+        if (q < 1) requestAnimationFrame(conta);
+      };
+      requestAnimationFrame(conta);
+    }
+    function posicionarN(pos) {
+      quadrosN.forEach((q, k) => {
+        const d = k - pos;
+        q.style.visibility = Math.abs(d) < 2 ? 'visible' : 'hidden';
+        q.style.opacity = d === 0 ? 1 : 0;
+        q.style.transform = 'translate3d(' + (d * 40) + '%,0,0) scale(' + (d === 0 ? 1 : .85) + ')';
+      });
+    }
+    mostrarN(0);
+    posicionarN(0);
+    igualarN();
+    if (document.fonts) document.fonts.ready.then(igualarN);
+    addEventListener('resize', igualarN);
+  }
+
   /* lista completa, para quem quer ver tudo de uma vez */
-  const lista = $('#lista-ofertas'), verLista = $('.ver-lista');
+  const lista = $('#lista-ofertas'), verListas = $$('.ver-lista');
   PECAS.forEach(p => {
     const a = document.createElement('article');
     a.innerHTML = '<div class="quadro"><img alt=""></div><div class="corpo"><h3></h3><p class="preco"></p><a class="btn-zap" target="_blank" rel="noopener"></a></div>';
@@ -254,12 +358,11 @@
     l.href = zap(p.msg);
     lista.append(a);
   });
-  verLista.addEventListener('click', () => {
+  verListas.forEach(botao => botao.addEventListener('click', () => {
     lista.hidden = !lista.hidden;
-    verLista.setAttribute('aria-expanded', !lista.hidden);
-    verLista.textContent = lista.hidden ? 'Ver todas em lista' : 'Fechar a lista';
+    verListas.forEach(b => { b.setAttribute('aria-expanded', !lista.hidden); b.textContent = lista.hidden ? 'Ver todas em lista' : 'Fechar a lista'; });
     if (!lista.hidden) lista.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
-  });
+  }));
 
   /* ---------- foto que cresce, peça no centro, chamada final ---------- */
   const cresce = $('.cresce'), giro = $('.giro'), motivos = $$('.giro-motivos li'), final = $('.final-quadro');
@@ -273,6 +376,26 @@
   let motivoAtual = 0;
   const nav = document.createElement('div'), contagemMotivo = document.createElement('span');
   nav.className = 'giro-nav';
+  /* cada título é separado em letras, que sobem em sequência quando o motivo aparece (só o que está na tela anima) */
+  if (!calmo && cel.matches) motivos.forEach(li => {
+    const forte = $('strong', li), texto = forte.textContent;
+    let i = 0;
+    forte.setAttribute('aria-label', texto);
+    forte.textContent = '';
+    texto.split(' ').forEach((palavra, w, todas) => {
+      const pal = document.createElement('i');
+      pal.className = 'pal';
+      pal.setAttribute('aria-hidden', 'true');
+      [...palavra].forEach(ch => {
+        const l = document.createElement('i');
+        l.className = 'letra';
+        l.style.setProperty('--i', i++);
+        l.textContent = ch;
+        pal.append(l);
+      });
+      forte.append(pal, w < todas.length - 1 ? ' ' : '');
+    });
+  });
   function motivo(i) {
     motivoAtual = (i + motivos.length) % motivos.length;
     motivos.forEach((li, k) => li.classList.toggle('ativo', k === motivoAtual));
